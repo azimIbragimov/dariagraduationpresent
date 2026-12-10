@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Даше на выпускной</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@500;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --uf-blue:#0021A5; --uf-orange:#FA4616; --ua-blue:#0057B7; --ua-yellow:#FFD700;
+    --ink:#0b0b12; --paper:#fff8ef; --lime:#c6f432; --pink:#ff7ac6; --violet:#6a3df0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#07070c;color:#fff;font-family:Manrope,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  body{display:grid;place-items:center}
+  .backdrop{position:fixed;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) brightness(.35) saturate(1.3);transition:background-image .6s;z-index:0}
+
+  .stage{position:relative;z-index:1;width:min(100vw, calc(100dvh * 9 / 16), 480px);height:min(100dvh, 853px);overflow:hidden;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none}
+  @media (max-width:520px){.stage{width:100vw;height:100dvh;border-radius:0}}
+
+  .bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:20}
+  .bar{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:#fff;transition:width .35s ease}
+  .bar.done i{width:100%}
+  .brand{position:absolute;top:24px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:20;font:700 12px Unbounded;letter-spacing:.04em;opacity:.9}
+  .brand button{background:none;border:0;color:#fff;font:700 18px Manrope;cursor:pointer;padding:4px 6px;opacity:.85}
+
+  .slide{position:absolute;inset:0;z-index:1;padding:72px 26px 44px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .45s ease;overflow:hidden}
+  .slide.active{opacity:1;pointer-events:auto}
+
+  /* entrance animation */
+  .a{opacity:0;transform:translateY(28px) scale(.98)}
+  .slide.active .a{animation:up .8s cubic-bezier(.2,.9,.2,1.1) forwards;animation-delay:calc(var(--d,0) * 1s)}
+  @keyframes up{to{opacity:1;transform:none}}
+  .slide.active .pop{animation:pop .7s cubic-bezier(.3,1.6,.4,1) forwards;animation-delay:calc(var(--d,0) * 1s)}
+  @keyframes pop{0%{opacity:0;transform:scale(.4) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(var(--r,0deg))}}
+
+  h1,h2,.big{font-family:Unbounded,sans-serif;line-height:.95;letter-spacing:-.02em}
+  .kicker{font:800 15px Manrope;letter-spacing:.02em;opacity:.9}
+  .big{font-size:clamp(44px,13vw,64px);font-weight:900}
+  .huge{font-family:Unbounded;font-weight:900;font-size:clamp(54px,17vw,84px);line-height:.9;letter-spacing:-.04em}
+  p.body{font-size:17px;line-height:1.4;font-weight:600;max-width:34ch}
+  .photo{border-radius:14px;overflow:hidden;background:#222;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .grow{flex:1;min-height:0}
+  .bgimg{position:absolute;inset:0;z-index:-1}
+  .bgimg img{width:100%;height:100%;object-fit:cover}
+  .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.45) 55%,rgba(0,0,0,.9) 100%)}
+  .blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:-1}
+  .slide.active .blob{animation:float 9s ease-in-out infinite alternate}
+  @keyframes float{to{transform:translate(30px,-40px) scale(1.15)}}
+  .chip{display:inline-block;padding:7px 13px;border-radius:99px;font:800 13px Manrope;background:#fff;color:var(--ink)}
+  .btn{margin-top:22px;align-self:flex-start;padding:15px 26px;border-radius:99px;border:0;background:#fff;color:var(--ink);font:800 16px Manrope;cursor:pointer;position:relative;z-index:16}
+  .btn:active{transform:scale(.96)}
+
+  /* 0 intro */
+  .s-intro{background:var(--uf-blue)}
+  .s-intro .wrapped{font-size:clamp(44px,13.5vw,70px);font-weight:900;color:var(--uf-orange);-webkit-text-stroke:0}
+  .gator{font-size:56px;display:inline-block}
+  .slide.active .gator{animation:pop .7s .2s cubic-bezier(.3,1.6,.4,1) both, wiggle 2.5s 1.2s ease-in-out infinite}
+  @keyframes wiggle{50%{transform:rotate(-10deg)}}
+
+  /* 1 days */
+  .s-days{background:var(--uf-orange);color:var(--ink);justify-content:center}
+  .s-days .huge{color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+
+  /* swamp */
+  .s-swamp{justify-content:flex-end}
+  .s-swamp .big{color:var(--uf-orange)}
+
+  /* genre */
+  .s-genre{background:var(--lime);color:var(--ink)}
+  .collage{position:relative;flex:1;min-height:0;margin-top:14px}
+  .collage .photo{position:absolute;border:5px solid #fff}
+
+  /* roots */
+  .s-roots{background:linear-gradient(180deg,#c8102e 0%,#f2711c 60%,#ffc93c 100%);color:#fff}
+  .s-roots .card{background:rgba(0,0,0,.28);backdrop-filter:blur(8px);border-radius:16px;padding:16px}
+  .s-roots .uk{font-family:Unbounded;font-weight:700;font-size:20px;color:#ffe066}
+  .mosaic{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:8px;margin:16px 0}
+  .mosaic .photo{border-radius:10px;border:3px solid #fff}
+
+  /* stage */
+  .s-stage{background:#1a0710}
+  .s-stage .spot{position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(255,220,150,.35),transparent 70%);z-index:-1}
+  .s-stage .big{color:#ffcf6b}
+
+  /* collaborators */
+  .s-collab{background:var(--violet)}
+  .rank{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+  .rank li{list-style:none;display:flex;align-items:center;gap:12px}
+  .rank .n{font:900 22px Unbounded;width:26px;text-align:right}
+  .rank .t{width:58px;height:58px;border-radius:8px;overflow:hidden;flex:none}
+  .rank .t img{width:100%;height:100%;object-fit:cover}
+  .rank b{font:800 16px Manrope;display:block}
+  .rank small{font:600 13px Manrope;opacity:.8}
+  .rank li:first-child .t{width:78px;height:78px}
+  .rank li:first-child b{font-size:19px}
+
+  /* night */
+  .s-night{background:#05050a;justify-content:flex-end}
+  .s-night .huge{color:var(--pink)}
+
+  /* lake */
+  .s-lake{justify-content:flex-end}
+  .s-lake .big{color:var(--lime)}
+
+  /* minutes */
+  .s-min{background:var(--pink);color:var(--ink);justify-content:center}
+  .s-min .huge{font-size:clamp(40px,12.5vw,62px)}
+
+  /* top 5 */
+  .s-top{background:var(--uf-blue)}
+  .s-top .rank .t{width:64px;height:64px}
+  .s-top .rank li:first-child .t{width:64px;height:64px}
+  .s-top .rank .n{color:var(--uf-orange)}
+
+  /* summary */
+  .s-sum{background:var(--ink);padding-top:64px}
+  .sumcard{flex:1;min-height:0;border-radius:18px;background:var(--uf-orange);color:var(--ink);padding:16px;display:flex;flex-direction:column;gap:12px}
+  .sumcard .photo{flex:1;min-height:0;border-radius:10px;box-shadow:none}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+  .cols h4{font:800 11px Manrope;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin-bottom:3px}
+  .cols ol{list-style:none;font:800 13.5px/1.35 Manrope}
+  .cols .stat{font:900 22px Unbounded;letter-spacing:-.02em}
+  .sumfoot{display:flex;justify-content:space-between;align-items:center;font:900 12px Unbounded}
+
+  /* personality */
+  .s-glue{background:var(--uf-orange);color:var(--ink)}
+  .traits{display:flex;flex-wrap:wrap;gap:8px}
+  .traits span{background:var(--ink);color:#fff;padding:9px 14px;border-radius:99px;font:800 14px Manrope}
+  /* bowling */
+  .s-bowl{background:#ff5fa2;color:var(--ink)}
+  .scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .scores div{background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px}
+  .scores small{display:block;font:800 11px Manrope;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+  .scores b{font:900 18px Unbounded}
+  /* game days */
+  .s-game{background:#000;justify-content:flex-end}
+  .s-game .big{color:var(--uf-orange)}
+  .bgimg video{width:100%;height:100%;object-fit:cover;display:block}
+  /* note */
+  .s-note{background:var(--ua-blue);justify-content:center}
+  .s-note .huge{color:var(--ua-yellow)}
+  /* single-photo slides */
+  .s-photo{background:var(--bg);color:var(--fg)}
+  .s-photo .big{color:var(--accent);font-size:clamp(30px,9vw,44px);margin:6px 0 0}
+  .polaroid{flex:1;min-height:0;margin:14px 0;container-type:size;display:flex;align-items:center;justify-content:center}
+  .pf{background:#fff;padding:10px 10px 0;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;max-width:100%}
+  .pf img,.pf video{display:block;width:auto;height:auto;max-width:calc(100cqw - 20px);max-height:calc(100cqh - 50px);border-radius:2px}
+  .pf video{width:calc(100cqw - 20px);aspect-ratio:16/9;max-height:calc(100cqh - 50px);object-fit:contain;background:#000}
+  .pf figcaption{font:700 24px Caveat,cursive;color:#2a2a2a;text-align:center;padding:4px 4px 6px;line-height:1.1}
+  .polaroid.mini{flex:none;width:100%;height:36%;margin:0}
+  .s-masl{background:linear-gradient(180deg,#c8102e 0%,#f2711c 60%,#ffc93c 100%)}
+  .s-photo.s-stage{background:#1a0710}
+  .credit{font:600 10px Manrope;opacity:.55;margin-top:6px}
+  /* finale */
+  .s-end{background:radial-gradient(circle at 50% 30%,#1238c9,var(--uf-blue) 60%,#001163);text-align:center;align-items:center;justify-content:center}
+  .s-end .big{font-size:clamp(32px,9.5vw,52px)}
+  .s-end .uk{font:700 22px Unbounded;color:var(--ua-yellow);margin-top:14px}
+  .cap{font-size:84px;display:inline-block}
+  .slide.active .cap{animation:pop .8s .1s cubic-bezier(.3,1.6,.4,1) both, toss 3s 1.2s ease-in-out infinite}
+  @keyframes toss{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-34px) rotate(-14deg)}}
+  #confetti{position:absolute;inset:0;pointer-events:none;z-index:-1}
+  .row{display:flex;gap:10px;justify-content:center;margin-top:22px;position:relative;z-index:16}
+  .row .btn{margin-top:0;align-self:auto}
+  .btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+
+  .paused .bar.cur i{animation-play-state:paused !important}
+  .hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:700 12px Manrope;opacity:.6;z-index:14;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="backdrop" id="backdrop"></div>
+
+<main class="stage" id="stage" aria-live="polite">
+  <div class="bars" id="bars"></div>
+  <div class="brand"><span>ДАША · UF</span></div>
+
+  <!-- 0 INTRO -->
+  <section class="slide s-intro" data-bg="images/swing.jpg" data-manual>
+    <div class="blob" style="width:340px;height:340px;background:var(--uf-orange);right:-140px;top:90px;opacity:.9"></div>
+    <div class="blob" style="width:220px;height:220px;background:var(--ua-yellow);left:-90px;bottom:120px;opacity:.85"></div>
+    <div style="margin-top:auto">
+      <p class="kicker a" style="--d:.15;font-size:18px">Даша, привет! 💛</p>
+      <h1 class="big a" style="--d:.3;margin-top:12px">Четыре семестра</h1>
+      <h1 class="wrapped a" style="--d:.45;font-family:Unbounded;line-height:.9;letter-spacing:-.04em">в UF</h1>
+      <p class="body a" style="--d:.65;margin-top:16px">Давай вспомним, какими они были.</p>
+      <button class="btn a" style="--d:.85" id="startBtn">Начать →</button>
+    </div>
+  </section>
+
+  <!-- 1 DAYS -->
+  <section class="slide s-days" data-bg="images/swing2.jpg">
+    <div class="blob" style="width:300px;height:300px;background:var(--uf-blue);left:-120px;top:-60px"></div>
+    <p class="kicker a" style="--d:.1;font-size:20px">Ты была с нами всего</p>
+    <div class="huge a" style="--d:.3;margin:10px 0" data-count="480">0</div>
+    <p class="kicker a" style="--d:.5;font-size:20px">дней.</p>
+    <p class="body a" style="--d:1.3;margin-top:26px">А кажется, будто мы знаем тебя всю жизнь.</p>
+  </section>
+
+  <!-- 2 FRIEND -->
+  <section class="slide s-photo" style="--bg:var(--lime);--fg:var(--ink);--accent:var(--ink)" data-bg="images/bench.jpg">
+    <p class="kicker a" style="--d:.1">Если коротко, ты —</p>
+    <h2 class="big a" style="--d:.25">та самая подруга</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/bench.jpg" alt="Даша с подругой на скамейке"><figcaption>просто сидим — и уже хорошо</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Которая всегда рядом: и на празднике, и когда просто хочется поговорить.</p>
+  </section>
+
+  <!-- 3 MINUTES -->
+  <section class="slide s-min" data-bg="images/parade3.jpg">
+    <div class="blob" style="width:280px;height:280px;background:var(--lime);right:-120px;top:40px"></div>
+    <div class="huge a" style="--d:.2;margin:0 0 10px" data-count="691200">0</div>
+    <p class="kicker a" style="--d:.5;font-size:21px">минут дружбы.</p>
+    <p class="body a" style="--d:1.2;margin-top:24px">Столько длились наши четыре семестра вместе. И мы бы не отдали ни одной.</p>
+  </section>
+
+  <!-- 4 SOUL -->
+  <section class="slide s-photo" style="--bg:var(--uf-orange);--fg:var(--ink);--accent:var(--ink)" data-bg="images/swing.jpg">
+    <p class="kicker a" style="--d:.1">Все знают, что ты —</p>
+    <h2 class="big a" style="--d:.25">душа компании</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><img src="images/swing.jpg" alt="Три подруги и собака на оранжевых качелях вечером"><figcaption>мы трое и пёсик 🐶</figcaption></div></figure>
+    <div class="traits">
+      <span class="a" style="--d:.8">Всегда за любую идею</span>
+      <span class="a" style="--d:.9">Поддержит в любой ситуации</span>
+      <span class="a" style="--d:1">Соберёт всех на фото</span>
+      <span class="a" style="--d:1.1">С ней сразу чувствуешь себя своим</span>
+    </div>
+  </section>
+
+  <!-- 5 COMPANY -->
+  <section class="slide s-photo" style="--bg:var(--violet);--fg:#fff;--accent:#fff" data-bg="images/hoops.jpg">
+    <p class="kicker a" style="--d:.1">А вокруг тебя всегда была</p>
+    <h2 class="big a" style="--d:.25">одна большая компания</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/hoops.jpg" alt="Друзья на баскетбольном матче UF"><figcaption>на баскетболе, с помпонами</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Мы не делимся на кружки и группки — мы просто все твои.</p>
+  </section>
+
+  <!-- 6 MASLENITSA -->
+  <section class="slide s-photo s-masl" style="--fg:#fff;--accent:#fff" data-bg="images/ukraine.jpg">
+    <p class="kicker a" style="--d:.1">Самый вкусный праздник</p>
+    <h2 class="big a" style="--d:.25">Масленица 🥞</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><img src="images/ukraine.jpg" alt="Масленица с русским клубом UF"><figcaption>провожаем зиму по-флоридски</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Русский клуб UF, чучело и вся наша компания. Даже во Флориде зиму проводили как положено.</p>
+  </section>
+
+  <!-- 7 BOWLING -->
+  <section class="slide s-photo" style="--bg:#ff5fa2;--fg:var(--ink);--accent:var(--ink)" data-bg="images/bowling.jpg">
+    <p class="kicker a" style="--d:.1">Помнишь</p>
+    <h2 class="big a" style="--d:.25">боулинг? 🎳</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/bowling.jpg" alt="Пятеро друзей в боулинге"><figcaption>чемпионы (почти)</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Страйков было немного, зато весело было всем.</p>
+  </section>
+
+  <!-- 8 NIGHT -->
+  <section class="slide s-photo" style="--bg:#0b0b12;--fg:#fff;--accent:var(--pink)" data-bg="images/pose.jpg">
+    <p class="kicker a" style="--d:.1">Сколько раз ты говорила</p>
+    <h2 class="big a" style="--d:.25">«Давай ещё одну!»</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/pose.jpg" alt="Друзья в эффектной позе ночью"><figcaption>легендарные позы</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Мы ни разу не пожалели. Таких фото без тебя просто не было бы.</p>
+  </section>
+
+  <!-- 9 GAMES -->
+  <section class="slide s-photo" style="--bg:var(--uf-blue);--fg:#fff;--accent:var(--uf-orange)" data-bg="images/swamp.jpg">
+    <p class="kicker a" style="--d:.1">Футбол, баскетбол —</p>
+    <h2 class="big a" style="--d:.25">ты болела громче всех</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><video src="images/gameclip.mp4" muted loop playsinline preload="auto" poster="images/hoops.jpg"></video><figcaption>болеем за UF 🐊</figcaption></div></figure>
+    <p class="body a" style="--d:.9">И никогда одна: вся наша компания всегда была рядом.</p>
+  </section>
+
+  <!-- 10 PARADE -->
+  <section class="slide s-photo" style="--bg:var(--uf-blue);--fg:#fff;--accent:var(--uf-orange)" data-bg="images/parade3.jpg">
+    <p class="kicker a" style="--d:.1">Самый солнечный день</p>
+    <h2 class="big a" style="--d:.25">парад на хоумкаминг</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><img src="images/parade3.jpg" alt="Селфи на параде"><figcaption>солнце, очки и улыбки 😎</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Сто почти одинаковых селфи — и все до одного нужные.</p>
+  </section>
+
+  <!-- 10b MASCOTS -->
+  <section class="slide s-photo" style="--bg:var(--uf-orange);--fg:var(--ink);--accent:var(--ink)" data-bg="images/mascots.jpg">
+    <p class="kicker a" style="--d:.1">Мечта сбылась:</p>
+    <h2 class="big a" style="--d:.25">фото с Альбертом и Альбертой 🐊</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/mascots.jpg" alt="Даша, а за ней Альберт и Альберта"><figcaption>наконец-то! 🧡💙</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Ты так хотела это фото — держи. Ну, почти настоящее 😉</p>
+    <p class="credit">Альберт и Альберта: фото Gabicristap, CC BY-SA 4.0</p>
+  </section>
+
+  <!-- 11 LAKE -->
+  <section class="slide s-photo" style="--bg:#2f8f6b;--fg:#fff;--accent:var(--lime)" data-bg="images/lake2.jpg">
+    <p class="kicker a" style="--d:.1">Жарили шашлыки</p>
+    <h2 class="big a" style="--d:.25">на озере 🍢</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/lake2.jpg" alt="Групповое фото у озера: жарили шашлыки"><figcaption>шашлык удался!</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Солнце, озеро, шашлык на мангале — и столько друзей, что в кадр еле влезли.</p>
+  </section>
+
+  <!-- 12 THEATER -->
+  <section class="slide s-photo s-stage" style="--fg:#fff;--accent:#ffcf6b" data-bg="images/theater.jpg">
+    <div class="spot"></div>
+    <p class="kicker a" style="--d:.1">А ещё был</p>
+    <h2 class="big a" style="--d:.25">театр 🎭</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:-1deg"><div class="pf"><img src="images/theater.jpg" alt="Сцены из спектакля"><figcaption>свет, сцена, аплодисменты</figcaption></div></figure>
+    <p class="body a" style="--d:.9">А громче всех в зале хлопали свои.</p>
+  </section>
+
+  <!-- 13 SWING -->
+  <section class="slide s-photo" style="--bg:#0d1b4c;--fg:#fff;--accent:var(--ua-yellow)" data-bg="images/swing2.jpg">
+    <p class="kicker a" style="--d:.1">И, конечно,</p>
+    <h2 class="big a" style="--d:.25">вечера на качелях</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><img src="images/swing2.jpg" alt="Подруги на качелях под гирляндами"><figcaption>под гирляндами ✨</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Тёплые огоньки, разговоры обо всём на свете и совсем не хочется расходиться.</p>
+  </section>
+
+  <!-- 14 THANKS -->
+  <section class="slide s-note" data-bg="images/nightselfie.jpg">
+    <div class="blob" style="width:300px;height:300px;background:var(--ua-yellow);left:-150px;top:-80px;opacity:.9"></div>
+    <p class="kicker a" style="--d:.1">И напоследок</p>
+    <h2 class="big a" style="--d:.3;margin:10px 0 18px;font-size:clamp(30px,9vw,44px)">Скольким людям ты сделала эти четыре семестра лучше?</h2>
+    <div class="huge a" style="--d:.8">всем нам</div>
+    <p class="body a" style="--d:1.3;margin-top:24px">Спасибо, что всегда была за любые планы, собирала нас на каждое фото и умела сделать так, чтобы каждый чувствовал себя своим.</p>
+  </section>
+
+  <!-- 15 FINALE -->
+  <section class="slide s-end" data-bg="images/parade2.jpg" data-manual>
+    <canvas id="confetti"></canvas>
+    <figure class="polaroid mini pop" style="--d:.1;--r:-3deg"><div class="pf"><img src="images/parade2.jpg" alt="Подруги на параде"><figcaption>с любовью 💛</figcaption></div></figure>
+    <h2 class="big a" style="--d:.4;margin-top:18px">Поздравляю,<br>Даша! 🎓</h2>
+    <p class="uk a" style="--d:.6">Вітаємо з випуском!</p>
+    <p class="body a" style="--d:.8;margin:14px auto 0">Теперь ты бакалавр Университета Флориды! Куда бы ты дальше ни пошла, им крупно повезло. Я тобой очень горжусь.</p>
+    <p class="kicker a" style="--d:1;margin-top:14px">Обнимаю крепко-крепко 💛</p>
+    <div class="row a" style="--d:1.2"><button class="btn" id="replayBtn">Посмотреть ещё раз ↺</button></div>
+  </section>
+
+  <div class="hint" id="hint">Нажимай справа →</div>
+</main>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const barsEl = document.getElementById('bars');
+  const backdrop = document.getElementById('backdrop');
+  const stage = document.getElementById('stage');
+  const hint = document.getElementById('hint');
+  let i = 0;
+
+  slides.forEach(() => { const b = document.createElement('div'); b.className = 'bar'; b.innerHTML = '<i></i>'; barsEl.appendChild(b); });
+  const bars = [...barsEl.children];
+
+  // preload images
+  document.querySelectorAll('img').forEach(img => { const p = new Image(); p.src = img.src; });
+
+  function countUp(el){
+    const target = +el.dataset.count, t0 = performance.now(), d = 1600;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = Math.round(target * e).toLocaleString('ru-RU');
+      if (k < 1) requestAnimationFrame(step);
+    };
+    el.textContent = '0';
+    setTimeout(() => requestAnimationFrame(step), 350);
+  }
+
+  function show(n){
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].classList.remove('active');
+    i = n;
+    const s = slides[i];
+    // restart animations
+    s.classList.remove('active'); void s.offsetWidth; s.classList.add('active');
+    bars.forEach((b, k) => { b.classList.toggle('done', k <= i); b.querySelector('i').style.width = k <= i ? '100%' : '0'; });
+    if (s.dataset.bg) backdrop.style.backgroundImage = `url(${s.dataset.bg})`;
+    s.querySelectorAll('[data-count]').forEach(countUp);
+    document.querySelectorAll('video').forEach(v => v.pause());
+    s.querySelectorAll('video').forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
+    hint.style.display = (i === 0 || i === slides.length - 1) ? 'none' : '';
+    if (i === slides.length - 1) startConfetti(); else stopConfetti();
+  }
+
+  const next = () => { if (i < slides.length - 1) show(i + 1); };
+  const prev = () => show(i - 1);
+
+  // tap right side = next, left side = back. No timer: it waits for a tap.
+  stage.addEventListener('click', e => {
+    if (e.target.closest('button')) return;
+    const r = stage.getBoundingClientRect();
+    if (e.clientY - r.top < 50) return;
+    (e.clientX - r.left < r.width * .32) ? prev() : next();
+  });
+  document.getElementById('startBtn').addEventListener('click', next);
+  document.getElementById('replayBtn').addEventListener('click', () => show(0));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft') prev();
+  });
+
+
+  // confetti
+  const cv = document.getElementById('confetti'), cx = cv.getContext('2d');
+  let parts = [], craf = null;
+  const COLORS = ['#FA4616', '#0021A5', '#FFD700', '#0057B7', '#ffffff', '#ff7ac6', '#c6f432'];
+  function startConfetti(){
+    const r = stage.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+    cv.width = r.width * dpr; cv.height = r.height * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    parts = Array.from({length: 70}, () => ({
+      x: Math.random() * r.width, y: -20 - Math.random() * r.height,
+      w: 6 + Math.random() * 6, h: 8 + Math.random() * 10,
+      vy: 1.5 + Math.random() * 2.5, vx: -1 + Math.random() * 2,
+      a: Math.random() * 6, va: -.1 + Math.random() * .2, c: COLORS[Math.random() * COLORS.length | 0]
+    }));
+    cancelAnimationFrame(craf);
+    const draw = () => {
+      cx.clearRect(0, 0, r.width, r.height);
+      for (const p of parts) {
+        p.x += p.vx + Math.sin(p.a) * .6; p.y += p.vy; p.a += p.va;
+        if (p.y > r.height + 20) { p.y = -20; p.x = Math.random() * r.width; }
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c;
+        cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.a)) + 2); cx.restore();
+      }
+      craf = requestAnimationFrame(draw);
+    };
+    draw();
+  }
+  function stopConfetti(){ cancelAnimationFrame(craf); cx.clearRect(0, 0, cv.width, cv.height); }
+
+  show(0);
+})();
+</script>
+</body>
+</html>
