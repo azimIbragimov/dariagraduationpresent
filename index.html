@@ -154,6 +154,9 @@
   .pf video{width:calc(100cqw - 20px);aspect-ratio:16/9;max-height:calc(100cqh - 50px);object-fit:contain;background:#000}
   .pf video.vert{width:auto;aspect-ratio:9/16;height:calc(100cqh - 50px);max-width:calc(100cqw - 20px)}
   .sound{background:rgba(0,0,0,.35);color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:99px;padding:8px 14px;font:700 13px Manrope;cursor:pointer;position:relative;z-index:16}
+  .pair{flex:1;min-height:0;display:flex;gap:8px;margin:14px 0}
+  .pair .polaroid{margin:0;flex:1;min-width:0}
+  .pair .pf figcaption{font-size:21px}
   .pf figcaption{font:700 24px Caveat,cursive;color:#2a2a2a;text-align:center;padding:4px 4px 6px;line-height:1.1}
   .polaroid.mini{flex:none;width:100%;height:36%;margin:0}
   .s-masl{background:linear-gradient(180deg,#c8102e 0%,#f2711c 60%,#ffc93c 100%)}
@@ -259,18 +262,18 @@
 
   <!-- 6c WELCOME -->
   <section class="slide s-photo" style="--bg:var(--ua-yellow);--fg:var(--ink);--accent:var(--ink)" data-bg="images/welcome.jpg">
-    <p class="kicker a" style="--d:.1">Новый семестр —</p>
-    <h2 class="big a" style="--d:.25">новые лица</h2>
-    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/welcome.jpg" alt="добро пожаловать! 💛"><figcaption>добро пожаловать! 💛</figcaption></div></figure>
-    <p class="body a" style="--d:.9">С тобой новенькие сразу чувствовали себя своими.</p>
+    <p class="kicker a" style="--d:.1">Старые друзья</p>
+    <h2 class="big a" style="--d:.25">и новые 💛</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/welcome.jpg" alt="Старые и новые друзья"><figcaption>все свои</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Кто-то с нами давно, кто-то совсем недавно — а с тобой все сразу чувствовали себя своими.</p>
   </section>
 
   <!-- 7 BOWLING -->
   <section class="slide s-photo" style="--bg:#ff5fa2;--fg:var(--ink);--accent:var(--ink)" data-bg="images/bowling.jpg">
     <p class="kicker a" style="--d:.1">Помнишь</p>
     <h2 class="big a" style="--d:.25">боулинг? 🎳</h2>
-    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/bowling.jpg" alt="Пятеро друзей в боулинге"><figcaption>чемпионы (почти)</figcaption></div></figure>
-    <p class="body a" style="--d:.9">Страйков было немного, зато весело было всем.</p>
+    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/bowling.jpg" alt="Пятеро друзей в боулинге"><figcaption>чемпионы по веселью</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Ни одного страйка — зато смеялись так, что весь боулинг оборачивался.</p>
   </section>
 
   <!-- 8 NIGHT -->
@@ -388,12 +391,15 @@
     <p class="body a" style="--d:.9">Даже Дед Мороз приходил к нам в гости.</p>
   </section>
 
-  <!-- 13c CORGI -->
+  <!-- 13c PETS -->
   <section class="slide s-photo" style="--bg:#ffb86b;--fg:var(--ink);--accent:var(--ink)" data-bg="images/corgi.jpg">
     <p class="kicker a" style="--d:.1">И отдельный привет</p>
-    <h2 class="big a" style="--d:.25">от корги&nbsp;🐶</h2>
-    <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><img src="images/corgi.jpg" alt="гав! (поздравляю)"><figcaption>гав! (поздравляю)</figcaption></div></figure>
-    <p class="body a" style="--d:.9">Он тоже очень за тебя рад.</p>
+    <h2 class="big a" style="--d:.25">от Роси и&nbsp;Мурзика</h2>
+    <div class="pair">
+      <figure class="polaroid pop" style="--d:.5;--r:-3deg"><div class="pf"><img src="images/corgi.jpg" alt="Корги Рося"><figcaption>Рося 🐶</figcaption></div></figure>
+      <figure class="polaroid pop" style="--d:.65;--r:3deg"><div class="pf"><img src="images/murzik.jpg" alt="Кот Мурзик"><figcaption>Мурзик 🐱</figcaption></div></figure>
+    </div>
+    <p class="body a" style="--d:.9">Гав и мяу! Они тоже очень за тебя рады.</p>
   </section>
 
   <!-- 14 THANKS -->
@@ -409,10 +415,10 @@
   <section class="slide s-end" data-bg="images/parade2.jpg" data-manual>
     <canvas id="confetti"></canvas>
     <figure class="polaroid mini pop" style="--d:.1;--r:-3deg"><div class="pf"><img src="images/parade2.jpg" alt="Подруги на параде"><figcaption>с любовью 💛</figcaption></div></figure>
-    <h2 class="big a" style="--d:.4;margin-top:18px">Поздравляю,<br>Даша! 🎓</h2>
+    <h2 class="big a" style="--d:.4;margin-top:18px">Поздравляем,<br>Даша! 🎓</h2>
     <p class="uk a" style="--d:.6">Вітаємо з випуском!</p>
-    <p class="body a" style="--d:.8;margin:14px auto 0">Теперь ты бакалавр Университета Флориды! Куда бы ты дальше ни пошла, им крупно повезло. Я тобой очень горжусь.</p>
-    <p class="kicker a" style="--d:1;margin-top:14px">Обнимаю крепко-крепко 💛</p>
+    <p class="body a" style="--d:.8;margin:14px auto 0">Теперь ты бакалавр Университета Флориды! Куда бы ты дальше ни пошла, им крупно повезло. Мы тобой очень гордимся.</p>
+    <p class="kicker a" style="--d:1;margin-top:14px">Обнимаем крепко-крепко 💛</p>
     <div class="row a" style="--d:1.2"><button class="btn" id="replayBtn">Посмотреть ещё раз ↺</button></div>
   </section>
 
