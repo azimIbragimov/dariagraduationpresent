@@ -152,6 +152,8 @@
   .pf{background:#fff;padding:10px 10px 0;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;max-width:100%}
   .pf img,.pf video{display:block;width:auto;height:auto;max-width:calc(100cqw - 20px);max-height:calc(100cqh - 50px);border-radius:2px}
   .pf video{width:calc(100cqw - 20px);aspect-ratio:16/9;max-height:calc(100cqh - 50px);object-fit:contain;background:#000}
+  .pf video.vert{width:auto;aspect-ratio:9/16;height:calc(100cqh - 50px);max-width:calc(100cqw - 20px)}
+  .sound{background:rgba(0,0,0,.35);color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:99px;padding:8px 14px;font:700 13px Manrope;cursor:pointer;position:relative;z-index:16}
   .pf figcaption{font:700 24px Caveat,cursive;color:#2a2a2a;text-align:center;padding:4px 4px 6px;line-height:1.1}
   .polaroid.mini{flex:none;width:100%;height:36%;margin:0}
   .s-masl{background:linear-gradient(180deg,#c8102e 0%,#f2711c 60%,#ffc93c 100%)}
@@ -247,6 +249,22 @@
     <p class="body a" style="--d:.9">Русский клуб UF, чучело и вся наша компания. Даже во Флориде зиму проводили как положено.</p>
   </section>
 
+  <!-- 6b CLUB -->
+  <section class="slide s-photo" style="--bg:#b3122e;--fg:#fff;--accent:#fff" data-bg="images/club.jpg">
+    <p class="kicker a" style="--d:.1">Наш любимый</p>
+    <h2 class="big a" style="--d:.25">русский клуб</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><img src="images/club.jpg" alt="мультики и настолки"><figcaption>мультики и настолки</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Советские мультики против американских, настолки и разговоры обо всём на свете.</p>
+  </section>
+
+  <!-- 6c WELCOME -->
+  <section class="slide s-photo" style="--bg:var(--ua-yellow);--fg:var(--ink);--accent:var(--ink)" data-bg="images/welcome.jpg">
+    <p class="kicker a" style="--d:.1">Новый семестр —</p>
+    <h2 class="big a" style="--d:.25">новые лица</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/welcome.jpg" alt="добро пожаловать! 💛"><figcaption>добро пожаловать! 💛</figcaption></div></figure>
+    <p class="body a" style="--d:.9">С тобой новенькие сразу чувствовали себя своими.</p>
+  </section>
+
   <!-- 7 BOWLING -->
   <section class="slide s-photo" style="--bg:#ff5fa2;--fg:var(--ink);--accent:var(--ink)" data-bg="images/bowling.jpg">
     <p class="kicker a" style="--d:.1">Помнишь</p>
@@ -261,6 +279,30 @@
     <h2 class="big a" style="--d:.25">«Давай ещё одну!»</h2>
     <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/pose.jpg" alt="Друзья в эффектной позе ночью"><figcaption>легендарные позы</figcaption></div></figure>
     <p class="body a" style="--d:.9">Мы ни разу не пожалели. Таких фото без тебя просто не было бы.</p>
+  </section>
+
+  <!-- 8b KITCHEN -->
+  <section class="slide s-photo" style="--bg:#f2e6d0;--fg:var(--ink);--accent:var(--ink)" data-bg="images/kitchen.jpg">
+    <p class="kicker a" style="--d:.1">Вечера на кухне</p>
+    <h2 class="big a" style="--d:.25">готовим вместе</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><img src="images/kitchen.jpg" alt="шеф-повара 👩‍🍳"><figcaption>шеф-повара 👩‍🍳</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Кто-то режет, кто-то мешает, кто-то просто болтает — и это лучшие вечера.</p>
+  </section>
+
+  <!-- 8c MIRROR -->
+  <section class="slide s-photo" style="--bg:var(--pink);--fg:var(--ink);--accent:var(--ink)" data-bg="images/mirror.jpg">
+    <p class="kicker a" style="--d:.1">Перед выходом</p>
+    <h2 class="big a" style="--d:.25">сборы&nbsp;💄</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/mirror.jpg" alt="ещё пять минут!"><figcaption>ещё пять минут!</figcaption></div></figure>
+    <p class="body a" style="--d:.9">«Ещё пять минут» — и мы, конечно, опаздываем. Зато какие красивые!</p>
+  </section>
+
+  <!-- 8d SHIRTS -->
+  <section class="slide s-photo" style="--bg:var(--lime);--fg:var(--ink);--accent:var(--ink)" data-bg="images/shirts.jpg">
+    <p class="kicker a" style="--d:.1">Дурачимся</p>
+    <h2 class="big a" style="--d:.25">как всегда&nbsp;🤪</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><img src="images/shirts.jpg" alt="серьёзные лица — не про нас"><figcaption>серьёзные лица — не про нас</figcaption></div></figure>
+    <p class="body a" style="--d:.9">С тобой можно дурачиться без конца, и это бесценно.</p>
   </section>
 
   <!-- 9 GAMES -->
@@ -296,6 +338,14 @@
     <p class="body a" style="--d:.9">Солнце, озеро, шашлык на мангале — и столько друзей, что в кадр еле влезли.</p>
   </section>
 
+  <!-- 11b KAYAK -->
+  <section class="slide s-photo" style="--bg:#1f7fb8;--fg:#fff;--accent:#fff" data-bg="images/kayak.jpg">
+    <p class="kicker a" style="--d:.1">А потом —</p>
+    <h2 class="big a" style="--d:.25">на каяках&nbsp;🛶</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><img src="images/kayak.jpg" alt="гребём как умеем"><figcaption>гребём как умеем</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Солнце, вода и смех на всё озеро.</p>
+  </section>
+
   <!-- 12 THEATER -->
   <section class="slide s-photo s-stage" style="--fg:#fff;--accent:#ffcf6b" data-bg="images/theater.jpg">
     <div class="spot"></div>
@@ -305,12 +355,45 @@
     <p class="body a" style="--d:.9">А громче всех в зале хлопали свои.</p>
   </section>
 
+  <!-- 12b AUGUSTINE -->
+  <section class="slide s-photo" style="--bg:#e9a23b;--fg:var(--ink);--accent:var(--ink)" data-bg="images/augustine.jpg">
+    <p class="kicker a" style="--d:.1">Поездка в</p>
+    <h2 class="big a" style="--d:.25;white-space:nowrap;font-size:clamp(26px,8.4vw,42px)">Сент-Огастин&nbsp;☀️</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/augustine.jpg" alt="старейший город США"><figcaption>старейший город США</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Пальмы, старинные стены и солнце — день, который хочется повторить.</p>
+  </section>
+
+  <!-- 12c SPACE -->
+  <section class="slide s-photo" style="--bg:#14123a;--fg:#fff;--accent:var(--uf-orange)" data-bg="images/space.jpg">
+    <p class="kicker a" style="--d:.1">А однажды —</p>
+    <h2 class="big a" style="--d:.25">почти в космос&nbsp;🚀</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><img src="images/space.jpg" alt="следующая остановка — Луна"><figcaption>следующая остановка — Луна</figcaption></div></figure>
+    <p class="body a" style="--d:.9">С тобой даже музей превращается в приключение.</p>
+  </section>
+
   <!-- 13 SWING -->
   <section class="slide s-photo" style="--bg:#0d1b4c;--fg:#fff;--accent:var(--ua-yellow)" data-bg="images/swing2.jpg">
     <p class="kicker a" style="--d:.1">И, конечно,</p>
     <h2 class="big a" style="--d:.25">вечера на качелях</h2>
     <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><img src="images/swing2.jpg" alt="Подруги на качелях под гирляндами"><figcaption>под гирляндами ✨</figcaption></div></figure>
     <p class="body a" style="--d:.9">Тёплые огоньки, разговоры обо всём на свете и совсем не хочется расходиться.</p>
+  </section>
+
+  <!-- 13b NEW YEAR -->
+  <section class="slide s-photo" style="--bg:#0f5132;--fg:#fff;--accent:#ffd36b" data-bg="images/dedmoroz_poster.jpg">
+    <p class="kicker a" style="--d:.1">Новый год</p>
+    <h2 class="big a" style="--d:.25">и Дед Мороз&nbsp;🎅</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><video class="vert" src="images/dedmoroz.mp4" muted loop playsinline preload="metadata" poster="images/dedmoroz_poster.jpg"></video><figcaption>с Новым годом! 🎄</figcaption></div></figure>
+    <div class="row a" style="--d:.8"><button class="sound">🔇 Включить звук</button></div>
+    <p class="body a" style="--d:.9">Даже Дед Мороз приходил к нам в гости.</p>
+  </section>
+
+  <!-- 13c CORGI -->
+  <section class="slide s-photo" style="--bg:#ffb86b;--fg:var(--ink);--accent:var(--ink)" data-bg="images/corgi.jpg">
+    <p class="kicker a" style="--d:.1">И отдельный привет</p>
+    <h2 class="big a" style="--d:.25">от корги&nbsp;🐶</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><img src="images/corgi.jpg" alt="гав! (поздравляю)"><figcaption>гав! (поздравляю)</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Он тоже очень за тебя рад.</p>
   </section>
 
   <!-- 14 THANKS -->
@@ -372,7 +455,8 @@
     bars.forEach((b, k) => { b.classList.toggle('done', k <= i); b.querySelector('i').style.width = k <= i ? '100%' : '0'; });
     if (s.dataset.bg) backdrop.style.backgroundImage = `url(${s.dataset.bg})`;
     s.querySelectorAll('[data-count]').forEach(countUp);
-    document.querySelectorAll('video').forEach(v => v.pause());
+    document.querySelectorAll('video').forEach(v => { v.pause(); v.muted = true; });
+    document.querySelectorAll('.sound').forEach(b => b.textContent = '🔇 Включить звук');
     s.querySelectorAll('video').forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
     hint.style.display = (i === 0 || i === slides.length - 1) ? 'none' : '';
     if (i === slides.length - 1) startConfetti(); else stopConfetti();
@@ -389,6 +473,10 @@
     (e.clientX - r.left < r.width * .32) ? prev() : next();
   });
   document.getElementById('startBtn').addEventListener('click', next);
+  document.querySelectorAll('.sound').forEach(b => b.addEventListener('click', () => {
+    const v = b.closest('.slide').querySelector('video'); v.muted = !v.muted; if (!v.muted) v.play().catch(() => {});
+    b.textContent = v.muted ? '🔇 Включить звук' : '🔊 Выключить звук';
+  }));
   document.getElementById('replayBtn').addEventListener('click', () => show(0));
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
