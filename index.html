@@ -493,11 +493,17 @@
   window.onYouTubeIframeAPIReady = () => {
     yt = new YT.Player('yt', { videoId: 'LIqeDVeWeHY', width: '100%', height: '100%',
       playerVars: { playsinline: 1, rel: 0, modestbranding: 1, loop: 1, playlist: 'LIqeDVeWeHY' },
-      events: { onReady: () => { ytReady = true; yt.setVolume(70); },
+      events: { onReady: () => { ytReady = true; yt.setVolume(70); yt.playVideo(); },
                 onStateChange: e => { mbtn.textContent = e.data === 1 ? '❚❚' : '♪'; } } });
+    setInterval(() => { if (ytReady) mbtn.textContent = (yt.getPlayerState() === 1 && !yt.isMuted()) ? '❚❚' : '♪'; }, 700);
   };
   const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
-  mbtn.addEventListener('click', () => { if (!yt) return; yt.getPlayerState() === 1 ? yt.pauseVideo() : yt.playVideo(); });
+  // browsers only allow sound after the first tap, so the first tap anywhere starts the song
+  let userPaused = false;
+  const kick = () => { if (ytReady && !userPaused && !resumeMusic && (yt.getPlayerState() !== 1 || yt.isMuted())) { yt.unMute(); yt.playVideo(); } };
+  document.addEventListener('click', kick, true); document.addEventListener('touchend', kick, true); document.addEventListener('keydown', kick, true);
+  mbtn.addEventListener('click', () => { userPaused = !!yt && yt.getPlayerState() === 1 && !yt.isMuted(); });
+  mbtn.addEventListener('click', () => { if (!yt) return; if (yt.getPlayerState() === 1 && !yt.isMuted()) yt.pauseVideo(); else { yt.unMute(); yt.playVideo(); } });
   document.getElementById('startBtn').addEventListener('click', () => { if (ytReady && yt.getPlayerState() !== 1) { yt.unMute(); yt.playVideo(); } next(); });
   document.querySelectorAll('.sound').forEach(b => b.addEventListener('click', () => {
     const v = b.closest('.slide').querySelector('video'); v.muted = !v.muted; if (!v.muted) v.play().catch(() => {});
