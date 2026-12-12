@@ -175,10 +175,6 @@
   .btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
 
   .paused .bar.cur i{animation-play-state:paused !important}
-  .music{position:absolute;z-index:30;top:28px;right:12px}
-  .music .mframe{position:absolute;width:2px;height:2px;opacity:.01;overflow:hidden;pointer-events:none;right:0;top:0}
-  .music .mframe iframe{width:200px;height:200px;border:0}
-  .music .mbtn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--ink);font:800 16px Manrope;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
   .hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:700 12px Manrope;opacity:.6;z-index:14;pointer-events:none}
 </style>
 </head>
@@ -320,6 +316,22 @@
     <p class="body a" style="--d:.9">И никогда одна: вся наша компания всегда была рядом.</p>
   </section>
 
+  <!-- 9b GAMEDAY -->
+  <section class="slide s-photo" style="--bg:var(--uf-orange);--fg:var(--ink);--accent:var(--ink)" data-bg="images/gameday1.jpg">
+    <p class="kicker a" style="--d:.1">Перед матчем</p>
+    <h2 class="big a" style="--d:.25">день футбола&nbsp;🏈</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/gameday1.jpg" alt="Селфи у стадиона перед матчем"><figcaption>уже у стадиона</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Всё вокруг оранжевое и синее, а мы улыбаемся до ушей.</p>
+  </section>
+
+  <!-- 9c STANDS -->
+  <section class="slide s-photo" style="--bg:var(--uf-blue);--fg:#fff;--accent:var(--uf-orange)" data-bg="images/gameday2.jpg">
+    <p class="kicker a" style="--d:.1">И вот мы</p>
+    <h2 class="big a" style="--d:.25">на трибунах</h2>
+    <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><img src="images/gameday2.jpg" alt="Компания на трибуне стадиона"><figcaption>вся компания в сборе</figcaption></div></figure>
+    <p class="body a" style="--d:.9">Почти девяносто тысяч болельщиков, и мы среди них.</p>
+  </section>
+
   <!-- 10 PARADE -->
   <section class="slide s-photo" style="--bg:var(--uf-blue);--fg:#fff;--accent:var(--uf-orange)" data-bg="images/parade3.jpg">
     <p class="kicker a" style="--d:.1">Самый солнечный день</p>
@@ -427,10 +439,6 @@
   </section>
 
   <div class="hint" id="hint">Нажимай справа →</div>
-  <div class="music" id="music">
-    <div class="mframe"><div id="yt"></div></div>
-    <button class="mbtn" id="mbtn" aria-label="Музыка: Скрябін, Старі фотографії" title="Скрябін · Старі фотографії">♪</button>
-  </div>
 </main>
 
 <script>
@@ -474,7 +482,6 @@
     s.querySelectorAll('video').forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
     hint.style.display = (i === 0 || i === slides.length - 1) ? 'none' : '';
     if (i === slides.length - 1) startConfetti(); else stopConfetti();
-    if (resumeMusic && yt) { yt.playVideo(); resumeMusic = false; }
   }
 
   const next = () => { if (i < slides.length - 1) show(i + 1); };
@@ -482,32 +489,14 @@
 
   // tap right side = next, left side = back. No timer: it waits for a tap.
   stage.addEventListener('click', e => {
-    if (e.target.closest('button') || e.target.closest('.music')) return;
+    if (e.target.closest('button')) return;
     const r = stage.getBoundingClientRect();
     if (e.clientY - r.top < 50) return;
     (e.clientX - r.left < r.width * .32) ? prev() : next();
   });
-  // music: Скрябін, «Старі фотографії» (official video, embedded player)
-  let yt = null, ytReady = false, resumeMusic = false;
-  const mbtn = document.getElementById('mbtn');
-  window.onYouTubeIframeAPIReady = () => {
-    yt = new YT.Player('yt', { videoId: 'LIqeDVeWeHY', width: '100%', height: '100%',
-      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, loop: 1, playlist: 'LIqeDVeWeHY' },
-      events: { onReady: () => { ytReady = true; yt.setVolume(70); yt.playVideo(); },
-                onStateChange: e => { mbtn.textContent = e.data === 1 ? '❚❚' : '♪'; } } });
-    setInterval(() => { if (ytReady) mbtn.textContent = (yt.getPlayerState() === 1 && !yt.isMuted()) ? '❚❚' : '♪'; }, 700);
-  };
-  const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
-  // browsers only allow sound after the first tap, so the first tap anywhere starts the song
-  let userPaused = false;
-  const kick = () => { if (ytReady && !userPaused && !resumeMusic && (yt.getPlayerState() !== 1 || yt.isMuted())) { yt.unMute(); yt.playVideo(); } };
-  document.addEventListener('click', kick, true); document.addEventListener('touchend', kick, true); document.addEventListener('keydown', kick, true);
-  mbtn.addEventListener('click', () => { userPaused = !!yt && yt.getPlayerState() === 1 && !yt.isMuted(); });
-  mbtn.addEventListener('click', () => { if (!yt) return; if (yt.getPlayerState() === 1 && !yt.isMuted()) yt.pauseVideo(); else { yt.unMute(); yt.playVideo(); } });
-  document.getElementById('startBtn').addEventListener('click', () => { if (ytReady && yt.getPlayerState() !== 1) { yt.unMute(); yt.playVideo(); } next(); });
+  document.getElementById('startBtn').addEventListener('click', next);
   document.querySelectorAll('.sound').forEach(b => b.addEventListener('click', () => {
     const v = b.closest('.slide').querySelector('video'); v.muted = !v.muted; if (!v.muted) v.play().catch(() => {});
-    if (!v.muted && yt && yt.getPlayerState() === 1) { yt.pauseVideo(); resumeMusic = true; }
     b.textContent = v.muted ? '🔇 Включить звук' : '🔊 Выключить звук';
   }));
   document.getElementById('replayBtn').addEventListener('click', () => show(0));
