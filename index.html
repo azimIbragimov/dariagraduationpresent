@@ -158,6 +158,8 @@
   .pair .polaroid{margin:0;flex:1;min-width:0}
   .pair .pf figcaption{font-size:21px}
   .pf figcaption{font:700 24px Caveat,cursive;color:#2a2a2a;text-align:center;padding:4px 4px 6px;line-height:1.1}
+  .stack{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;margin:12px 0}
+  .stack .polaroid{margin:0;flex:1;min-height:0}
   .polaroid.mini{flex:none;width:100%;height:36%;margin:0}
   .s-masl{background:linear-gradient(180deg,#c8102e 0%,#f2711c 60%,#ffc93c 100%)}
   .s-photo.s-stage{background:#1a0710}
@@ -317,18 +319,13 @@
   </section>
 
   <!-- 9b GAMEDAY -->
-  <section class="slide s-photo" style="--bg:var(--uf-orange);--fg:var(--ink);--accent:var(--ink)" data-bg="images/gameday1.jpg">
-    <p class="kicker a" style="--d:.1">Перед матчем</p>
+  <section class="slide s-photo" style="--bg:var(--uf-orange);--fg:var(--ink);--accent:var(--ink)" data-bg="images/gameday2.jpg">
+    <p class="kicker a" style="--d:.1">А ещё</p>
     <h2 class="big a" style="--d:.25">день футбола&nbsp;🏈</h2>
-    <figure class="polaroid pop" style="--d:.5;--r:-2deg"><div class="pf"><img src="images/gameday1.jpg" alt="Селфи у стадиона перед матчем"><figcaption>уже у стадиона</figcaption></div></figure>
-    <p class="body a" style="--d:.9">Всё вокруг оранжевое и синее, а мы улыбаемся до ушей.</p>
-  </section>
-
-  <!-- 9c STANDS -->
-  <section class="slide s-photo" style="--bg:var(--uf-blue);--fg:#fff;--accent:var(--uf-orange)" data-bg="images/gameday2.jpg">
-    <p class="kicker a" style="--d:.1">И вот мы</p>
-    <h2 class="big a" style="--d:.25">на трибунах</h2>
-    <figure class="polaroid pop" style="--d:.5;--r:2deg"><div class="pf"><img src="images/gameday2.jpg" alt="Компания на трибуне стадиона"><figcaption>вся компания в сборе</figcaption></div></figure>
+    <div class="stack">
+      <figure class="polaroid pop" style="--d:.45;--r:-2deg"><div class="pf"><img src="images/gameday1.jpg" alt="Селфи у стадиона перед матчем"><figcaption>уже у стадиона</figcaption></div></figure>
+      <figure class="polaroid pop" style="--d:.65;--r:2deg"><div class="pf"><img src="images/gameday2.jpg" alt="Компания на трибуне стадиона"><figcaption>вся компания в сборе</figcaption></div></figure>
+    </div>
     <p class="body a" style="--d:.9">Почти девяносто тысяч болельщиков, и мы среди них.</p>
   </section>
 
